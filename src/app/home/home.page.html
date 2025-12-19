@@ -1,0 +1,95 @@
+<!-- Lanie Rose Elvambuena -->
+<ion-menu content-id="main-content" side="start">
+  <ion-header>
+    <ion-toolbar>
+      <ion-title>ToDo</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  <ion-content>
+    <ion-list>
+      
+
+<ion-menu-toggle auto-hide="false">
+        <ion-item button (click)="goToTasks()">
+          <ion-label>Tasks</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+
+
+      <ion-menu-toggle auto-hide="false">
+        <ion-item button (click)="goToArchive()">
+          <ion-label>Archive</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+
+    </ion-list>
+  </ion-content>
+</ion-menu>
+
+<div class="ion-page" id="main-content">
+  <ion-header>
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-menu-button></ion-menu-button>
+      </ion-buttons>
+      <ion-title class="ion-text-center">ToDo App</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content>
+    <div class="app-container">
+      
+      <ion-card>
+        <ion-card-content>
+          <div class="input-container">
+            <ion-input 
+              placeholder="Add a new task..." 
+              label="New Task..." 
+              labelPlacement="floating"
+              [(ngModel)]="newTaskTitle"
+              (keyup.enter)="addTask()"
+            ></ion-input>
+            
+            <ion-button (click)="addTask()">ADD TASK</ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+      
+      <ion-list lines="full" class="task-list-container">
+          
+          <ion-item *ngIf="tasks.length === 0" class="no-tasks-message">
+              <ion-label>No tasks added!</ion-label>
+          </ion-item>
+
+          <ion-item *ngFor="let task of tasks; let i = index">
+              
+              <div slot="start" class="task-content">
+                  <ng-container *ngIf="!task.isEditing">
+                      {{ task.name }}
+                  </ng-container>
+                  <ion-input *ngIf="task.isEditing" [(ngModel)]="task.editName"></ion-input>
+              </div>
+
+              <div slot="end" class="action-buttons-group">
+                  <ion-button size="small"  (click)="editTask(i)">
+                      Edit
+                  </ion-button>
+                  
+                  <ion-button size="small"  (click)="archiveTask(i)">
+                      Archive
+                  </ion-button>
+                  
+                  <ion-button size="small"  [disabled]="!task.isEditing" (click)="saveTask(i)">
+                      Save
+                  </ion-button>
+              </div>
+              
+          </ion-item>
+      </ion-list>
+
+    </div>
+  </ion-content>
+</div> 
+<!-- Lanie Rose Elvambuena -->

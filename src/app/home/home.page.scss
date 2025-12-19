@@ -1,0 +1,122 @@
+// Shamil  Santiago
+ion-content {
+  --background: rgba(19, 17, 19, 0.877); 
+}
+
+ion-toolbar {
+  --background: #0b1966e0; 
+  --color: white; 
+  font-size: 1.5em; 
+  font-weight: bold;
+}
+
+ion-button {
+    --box-shadow: none;
+    height: 28px; 
+    font-size: 0.8em;
+    --background: #7e7470; 
+    --color: white;
+    --padding-start: 5px; 
+    --padding-end: 5px;
+}
+
+ion-button{
+    --background:  #0b1966e0;
+    --color: #fcfbfb; 
+}
+.app-container {
+    padding: 10px; 
+    margin: 0 auto; 
+}
+
+ion-card-content {
+    --padding-start: 10px;
+    --padding-end: 10px;
+    --padding-top: 5px; 
+    --padding-bottom: 5px; 
+}
+
+.input-container {
+  display: flex;
+  align-items: center; 
+  gap: 10px; 
+  margin-bottom: 0; 
+  background-color: rgb(250, 253, 248); 
+  padding: 5px; 
+
+  ion-input {
+    flex-grow: 1; 
+    --padding-top: 5px;
+    --padding-bottom: 5px;
+    font-size: 1em;
+  }
+}
+
+.task-list-container {
+    background: transparent; 
+}
+
+ion-item {
+    --background: rgb(235, 241, 241); 
+    --border-color: #978f96; 
+    padding: 5px 0;
+    margin-bottom: 5px; 
+    --detail-icon-opacity: 0; 
+    
+    --inner-padding-top: 8px;
+    --inner-padding-bottom: 8px;
+    align-items: center; 
+}
+
+.no-tasks-message {
+    text-align: center;
+    --background: white;
+    font-style: italic;
+    color: #666;
+}
+
+.task-content {
+    flex-grow: 1; 
+    padding-right: 10px;
+    
+    ion-input {
+        --padding-start: 0; 
+        font-size: 1em;
+    }
+}
+
+.action-buttons-group {
+    display: flex;
+    gap: 5px; 
+    flex-shrink: 0; 
+    align-items: center; 
+
+    @media (max-width: 500px) {
+        flex-direction: column;
+        gap: 2px;
+        ion-button {
+            width: 100%; 
+        }
+    }
+}
+
+ion-menu ion-content {
+    --background: #0b1966e0; 
+}
+
+ion-menu ion-item {
+    --background: #0b1966e0; 
+
+    --color:  white; 
+
+    margin: 0;
+    padding: 0;
+    --border-color: transparent;
+}
+
+
+ion-menu ion-toolbar {
+    --background: #0b1966e0; 
+    --color: white;
+}
+// Shamil  Santiago

@@ -1,0 +1,43 @@
+<!-- Lanie Rose Elvambuena -->
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+      
+      </ion-buttons>
+    <ion-title class="ion-text-center">Archived Tasks</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="app-container">
+    
+    <ion-list lines="full" class="task-list-container">
+        
+        <ion-item *ngIf="deletedTasks.length === 0" class="no-tasks-message">
+            <ion-label>No archived tasks found.</ion-label>
+        </ion-item>
+
+        <ion-item *ngFor="let task of deletedTasks; let i = index">
+            
+            <div slot="start" class="task-content">
+                {{ task.name }}
+            </div>
+
+            <div slot="end" class="archive-action-buttons">
+                
+                <ion-button size="small" (click)="restoreDeletedTask(i)">
+                    Restore
+                </ion-button>
+                
+                <ion-button size="small" (click)="permanentDeleteTask(i)">
+                    Delete
+                </ion-button>
+            </div>
+            
+        </ion-item>
+    </ion-list>
+
+  </div>
+</ion-content>
+<!-- Lanie Rose Elvambuena-->
